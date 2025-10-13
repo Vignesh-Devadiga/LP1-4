@@ -1,0 +1,90 @@
+
+1.	What is a shell in Linux OS? How many categories of shell is currently exists in Linux? Why bash shell is very popular in Linux distribution?
+In Linux operating system shell is program that takes from the user and passes them to execute. It act as a bridge between the system and user.
+Types of Shells
+1.Command line shells :it is the text based shells like Bash, sh, Csh.
+2.Graphical shells: It is the GUI based shells like GNOME Shell, CKDE.
+Properties 
+It is used easily it is a script friendly.
+It is accessible, dependable, and quick.
+It is fast, reliable, and widely available.
+
+2.	What does the ls -Z command display?
+ls -Z command used display the SELinux security context of files and directories.
+>That means that it is used to show the security labels used by the SELinux for the access control.
+
+3. Write a command to list all hidden files in the current directory.
+The command is used list the all files and hidden files in the current directory is
+Syntax: ls -a
+The reason to use this command is hidden files are not shown by the normal ls command.
+We can use this command when we want to view the hidden configuration like .git or .config.
+
+       4.Explain the difference between hard links and soft links (symbolic links) in Linux.
+Hard Link:
+hard link is  the copy of the original files data.
+It will share the same inode number , inode number is a unique and non-zero integer 
+in case the the original file will deleted but still the hard link works.
+it cannot link with directories.
+
+Soft Link: 
+soft link s the reference of the original file,
+It will share the different inode number.
+In cse of the original file is deleted the soft link will not work
+it can link with directories and across file systems.
+
+   5.A file has permissions -rwxr-x--x. Explain who can read, write, and execute it
+The command is used for file permissions: -rwxr-x--x
+here
+rwx: we can use this command to give the permission to control the access to files and we can read, edit and run them.
+we use this command in the Linux terminal when we want to manage the files.
+r-x: we use this command to see the file and run the file ,but we cannot modified it.
+--x: we can use this command to run the file but we cannot read and 
+modify it.
+
+6. Write the command to change the group ownership of a file data.txt to group staff
+The command is used to change the ownership: chgrp staff data.txt.
+we can use change the group that owns a file, usually when managing permissions for multiple user in the same group.
+how we use this 
+1.first we open the terminal in the lLinux
+2.thwn navigate to the directory where the data.txt is located using
+  cd /path/to/directory
+3.run the command 
+  chgrp staff data.txt
+4.verify the changes using the command
+ls -l data.txt
+7. Why is it dangerous to give 777 permissions to a file? Explain with an example.
+It means anyone can read, write, and execute the file.
+It is dangerous
+because anyone can modify the file or the can misuse that.
+anyone can run the malicious code and the they can delete the file.
+It also having the security risk for the sensitive data.
+for example:
+if secret.sh has 777 permissions, anyone can
+syntax:
+rm secret.sh       > this command is used to delete the file
+echo "malware" > secret.sh   >is used to  overwrite it
+./secret.sh         >used to run it, even if it’s harmful
+
+8. What is the difference between apropos (i.e., man -k) and whatis (i.e., man -f)?
+apropos (or man -k)
+>This command is used to search the keywords in the man pages.
+>It also shows the related commands.
+>for Example: apropos copy → shows all commands related to "copy".
+what is (or man -f)
+This command is used to give the brief description of a some specific commands.
+>It will not gives the related commands.
+>for Example: whatis cp → shows “cp — copy files”.
+
+9. Write a command to redirect the error output of a command to a file named error.log.
+Syntax: command 2> error.log
+here 2> isss used to redirects the error message to the file.
+error.log Rather than showing the errors on the screen, it will store them.
+
+10. How can you use the tee command to append output to a file instead of overwriting it?
+command will be
+Syntax: command | tee -a filename
+Here tee will writes the output of the command to file.
+-a is the option to appends the output to the file instead of overwriting the file.
+
+
+
